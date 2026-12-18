@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Play (text mode)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "lost_expedition",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Play (text mode, fixed dice seed 1)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "lost_expedition",
+            "args": ["--seed", "1"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Resume saved game",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "lost_expedition",
+            "args": ["--load"],
+            "console": "integratedTerminal"
+        }
+    ]
+}

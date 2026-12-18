@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+# only needed to re-run tools/extract_map.py against Board.jpg
+numpy
+pillow
+scipy
+pyinstaller>=6

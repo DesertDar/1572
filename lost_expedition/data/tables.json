@@ -1,0 +1,110 @@
+{
+ "_note": "Transcribed from RuleBook.pdf (page 1 charts, page 4 icon legend) and Board.jpg. Proofread me! lo/hi are inclusive; null = open-ended.",
+
+ "planning": {"2": "movement", "3": "mapping", "4": "exploring", "5": "native", "6": "hunting"},
+
+ "expedition_types": {
+  "1": {"name": "Cartography", "text": "Place a trail once per hex if you end Phase 12 with 3+ Movement Progress."},
+  "2": {"name": "Botany", "text": "Immune to fever icons. +1 to Hunting totals."},
+  "3": {"name": "Military", "text": "+2 to your total when you use a Musket reroll."},
+  "4": {"name": "Archeology", "text": "Trails always lead to an Interest in the next hex if its terrain differs."},
+  "5": {"name": "Religious", "text": "All villages are peaceful (but not the empire)."},
+  "6": {"name": "Doctor", "text": "Two or more WILDs break a fever. Death icons remove Food instead of Conquistadors."}
+ },
+
+ "terrain_modifiers": {
+  "mountains": {"movement": -1, "hunting": 1},
+  "hills":     {"movement": -1, "native": 1},
+  "forest":    {"hunting": 1},
+  "plains":    {"movement": 1},
+  "jungle":    {"movement": -1, "exploring": -1},
+  "swamp":     {"movement": -1},
+  "lake":      {"movement": 1}
+ },
+
+ "morale_by_direction": {"N": -1, "NE": 1, "SE": 3, "S": 1, "SW": -1, "NW": -3, "STAY": -1},
+
+ "tables": {
+  "movement": {
+   "title": "Movement", "musket": true,
+   "rows": [
+    {"lo": null, "hi": 3, "effects": [{"effect": "skull"}]},
+    {"lo": 4, "hi": 5, "effects": [{"effect": "move", "amount": 1}, {"effect": "fever"}]},
+    {"lo": 6, "hi": 8, "effects": [{"effect": "move", "amount": 1}, {"effect": "thumbs_down"}]},
+    {"lo": 9, "hi": 9, "effects": [{"effect": "move", "amount": 1}]},
+    {"lo": 10, "hi": 10, "effects": [{"effect": "move", "amount": 2}]},
+    {"lo": 11, "hi": 11, "effects": [{"effect": "move", "amount": 2}, {"effect": "move", "amount": 1}]},
+    {"lo": 12, "hi": null, "effects": [{"effect": "move", "amount": 2}, {"effect": "move", "amount": 2}]}
+   ]
+  },
+  "mapping": {
+   "title": "Mapping", "musket": false,
+   "rows": [
+    {"lo": null, "hi": 2, "effects": [{"effect": "terrain", "terrain": "swamp"}]},
+    {"lo": 3, "hi": 3, "effects": [{"effect": "terrain", "terrain": "hills"}]},
+    {"lo": 4, "hi": 4, "effects": [{"effect": "terrain", "terrain": "mountains"}]},
+    {"lo": 5, "hi": 5, "effects": [{"effect": "terrain", "terrain": "jungle"}]},
+    {"lo": 6, "hi": 9, "effects": [{"effect": "terrain", "terrain": "same"}]},
+    {"lo": 10, "hi": 10, "effects": [{"effect": "terrain", "terrain": "forest"}]},
+    {"lo": 11, "hi": 11, "effects": [{"effect": "terrain", "terrain": "lake"}]},
+    {"lo": 12, "hi": null, "effects": [{"effect": "terrain", "terrain": "plains"}]}
+   ]
+  },
+  "exploring": {
+   "title": "Exploring", "musket": true,
+   "rows": [
+    {"lo": null, "hi": 2, "effects": [{"effect": "skull"}]},
+    {"lo": 3, "hi": 3, "effects": [{"effect": "fever"}]},
+    {"lo": 4, "hi": 5, "effects": [{"effect": "move", "amount": -1}]},
+    {"lo": 6, "hi": 7, "effects": [{"effect": "village"}]},
+    {"lo": 8, "hi": 8, "effects": [{"effect": "thumbs_up"}]},
+    {"lo": 9, "hi": 9, "effects": [{"effect": "trail"}]},
+    {"lo": 10, "hi": null, "effects": [{"effect": "interest"}]}
+   ]
+  },
+  "native": {
+   "title": "Native Contact", "musket": true,
+   "rows": [
+    {"lo": null, "hi": 4, "effects": [{"effect": "empire"}]},
+    {"lo": 5, "hi": 5, "effects": [{"effect": "fever"}]},
+    {"lo": 6, "hi": 8, "effects": [{"effect": "village"}]},
+    {"lo": 9, "hi": 9, "effects": [{"effect": "trail"}]},
+    {"lo": 10, "hi": 10, "effects": [{"effect": "food", "amount": 1}, {"effect": "peaceful_village"}]},
+    {"lo": 11, "hi": null, "effects": [{"effect": "cache"}, {"effect": "peaceful_village"}]}
+   ]
+  },
+  "hunting": {
+   "title": "Hunting", "musket": true,
+   "rows": [
+    {"lo": null, "hi": 3, "effects": [{"effect": "skull"}]},
+    {"lo": 4, "hi": 4, "effects": [{"effect": "thumbs_down"}]},
+    {"lo": 5, "hi": 5, "effects": [{"effect": "thumbs_down"}, {"effect": "food", "amount": 1}]},
+    {"lo": 6, "hi": 8, "effects": [{"effect": "food", "amount": 1}]},
+    {"lo": 9, "hi": 10, "effects": [{"effect": "food", "amount": 2}]},
+    {"lo": 11, "hi": null, "effects": [{"effect": "food", "amount": 2}, {"effect": "thumbs_up"}]}
+   ]
+  },
+  "interests": {
+   "title": "Interests", "musket": false,
+   "rows": [
+    {"lo": null, "hi": 3, "effects": [{"effect": "interest_result", "key": "lagos_de_oro"}]},
+    {"lo": 4, "hi": 4, "effects": [{"effect": "interest_result", "key": "ruined_mission"}]},
+    {"lo": 5, "hi": 5, "effects": [{"effect": "interest_result", "key": "migration"}]},
+    {"lo": 6, "hi": 8, "effects": [{"effect": "interest_result", "key": "natural_wonder"}]},
+    {"lo": 9, "hi": 9, "effects": [{"effect": "interest_result", "key": "predict_eclipse"}]},
+    {"lo": 10, "hi": 10, "effects": [{"effect": "interest_result", "key": "princess_kantyi"}]},
+    {"lo": 11, "hi": null, "effects": [{"effect": "interest_result", "key": "diego_mendoza"}]}
+   ]
+  }
+ },
+
+ "interests": {
+  "lagos_de_oro": {"name": "Lagos De Oro", "text": "Draw a 3-hex lake halfway between you and the River Delta. Immune to Fever while there."},
+  "ruined_mission": {"name": "Ruined Mission", "text": "Gain 5 Muskets. Add a trail to any adjacent hex."},
+  "migration": {"name": "Migration", "text": "Skip Eat Rations in and adjacent to this hex. May spend 1 Musket to fill Food to 6."},
+  "natural_wonder": {"name": "Natural Wonder", "text": "+5 Morale. +2 victory points if you win."},
+  "predict_eclipse": {"name": "Predict Eclipse", "text": "The next two Native Contact rolls: choose any result."},
+  "princess_kantyi": {"name": "Princess Kantyi", "text": "Reroll 1s and 2s whenever rolling Native Contact (rest of game)."},
+  "diego_mendoza": {"name": "Diego Mendoza", "text": "Gain 1 Conquistador and 1 Musket. Once per turn you may add +1 to a total (Phases 2-7)."}
+ }
+}

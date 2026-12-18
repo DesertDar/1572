@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# the player's own data and build output
+savegame.json
+*.autosave.json
+1572-build/
+build/
+dist/
+*.exe
+*.zip
+# the designer's printed board and rulebook are NOT part of this repo (copyright: Mike Heiman)
+Board.jpg
+RuleBook.pdf
+*.png.bak
